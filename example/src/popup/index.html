@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>mv3-keepalive demo</title>
+		<link rel="stylesheet" href="./style.css" />
+	</head>
+	<body>
+		<main>
+			<h1>mv3-keepalive</h1>
+			<p class="lead">Two patterns for surviving MV3 service-worker termination.</p>
+
+			<section>
+				<h2><code>withKeepAlive</code></h2>
+				<p>Run a 35-second task. Without keepalive, the SW would die at ~30s and the promise would hang.</p>
+				<button id="long">Run 35s task</button>
+				<output id="long-out"></output>
+			</section>
+
+			<section>
+				<h2><code>scheduleAlarm</code></h2>
+				<p>A 30-second alarm that increments a counter in <code>chrome.storage</code>. Survives SW termination.</p>
+				<div class="row">
+					<button id="start">Start alarm</button>
+					<button id="stop">Stop alarm</button>
+				</div>
+				<output id="count">0</output>
+			</section>
+		</main>
+		<script type="module" src="./main.ts"></script>
+	</body>
+</html>
